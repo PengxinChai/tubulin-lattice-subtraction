@@ -122,11 +122,15 @@ Output: `split_resam_Zscore_renumber.txt`
 
 ## 🎭 Prepare MT Mask
 
-The mask needs to be rescaled to match the pixel size of the micrographs. For example, the following command rescaled the provided mask (1Å pixel size) to 0.8Å
+The mask needs to be rescaled to match the pixel size of the micrographs. For example, the following commands rescaled the provided mask (1Å pixel size) to 0.8Å using the "relion_image_handler" command. Then use "relion_mask_create" to further adjust the mask. You can change the -extend_inimask --width_soft_edge parameters.
 
 ```bash
 cp common_masks/XXX.mrc .
 relion_image_handler --i MT-250A_mask_angpix1A_box400X40.mrc   --o MT-250A_mask_angpix0.8A.mrc   --rescale_angpix 0.8
+```
+
+```
+relion_mask_create --i MT-250A_mask_angpix0.8A.mrc --o MT-250A_mask_angpix0.8A_Final.mrc --ini_threshold 0.9 --extend_inimask 1 --width_soft_edge 6 
 ```
 
 If you are working on a different filament and need to use a different mask, you can create the desired mask using the Jupyter notebook I provieded in the bin directory. 
